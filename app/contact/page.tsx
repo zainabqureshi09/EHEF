@@ -21,7 +21,7 @@ export default function ContactPage() {
             <div>
               <div className="mb-10">
                 <h2 className="text-3xl font-heading font-bold text-ehef-navy mb-4">Send us a Message</h2>
-                <p className="text-muted-foreground">Fill out the form below and we'll get back to you within 24 hours.</p>
+                <p className="text-muted-foreground">Fill out the form below and we&apos;ll get back to you within 24 hours.</p>
               </div>
 
               <form className="space-y-6">

@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/sections/page-hero";
 import { Button } from "@/components/ui/button";
-import { Heart, CreditCard, Banknote, Landmark, Gift, ArrowRight, ShieldCheck } from "lucide-react";
+import { Heart, Landmark, Gift, ArrowRight, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 

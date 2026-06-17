@@ -77,7 +77,7 @@ export function TestimonialSlider() {
                 </div>
 
                 <p className="text-2xl md:text-5xl font-heading font-medium text-white italic leading-tight mb-16 tracking-tight">
-                  "{testimonials[current].quote}"
+                  &quot;{testimonials[current].quote}&quot;
                 </p>
                 
                 <div className="flex flex-col items-center">

@@ -1,5 +1,4 @@
 import { PageHero } from "@/components/sections/page-hero";
-import { Button } from "@/components/ui/button";
 import { BookOpen, Laptop, GraduationCap, Briefcase, Award, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -51,7 +50,7 @@ export default function EducationOverviewPage() {
             <div>
               <h2 className="text-4xl font-heading font-bold text-ehef-navy mb-6">Our Education Philosophy</h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-                We believe that education is the most powerful weapon which you can use to change the world. At EHEF, we don't just teach; we empower. Our holistic educational model focuses on three key dimensions:
+                We believe that education is the most powerful weapon which you can use to change the world. At EHEF, we don&apos;t just teach; we empower. Our holistic educational model focuses on three key dimensions:
               </p>
               <ul className="space-y-6">
                 {[

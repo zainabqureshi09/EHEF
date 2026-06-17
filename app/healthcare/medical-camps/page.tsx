@@ -1,6 +1,5 @@
 import { PageHero } from "@/components/sections/page-hero";
-import { Button } from "@/components/ui/button";
-import { CheckCircle2, MapPin, Users, Activity, Pill, HeartPulse } from "lucide-react";
+import { CheckCircle2, Activity, Pill, HeartPulse } from "lucide-react";
 
 export default function MedicalCampsPage() {
   return (
@@ -18,7 +17,7 @@ export default function MedicalCampsPage() {
             <div>
               <h2 className="text-4xl font-heading font-bold text-ehef-navy mb-6">Our Camp Process</h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                Every EHEF medical camp is a meticulously planned operation designed to maximize impact and ensure patient dignity. We don't just provide check-ups; we provide a complete healthcare experience.
+                Every EHEF medical camp is a meticulously planned operation designed to maximize impact and ensure patient dignity. We don&apos;t just provide check-ups; we provide a complete healthcare experience.
               </p>
               
               <div className="space-y-8">

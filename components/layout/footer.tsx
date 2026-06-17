@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Mail, Phone, MapPin, Heart, ArrowRight, MessageCircle, Send, Camera, Globe } from "lucide-react"
+import { Mail, Phone, MapPin, MessageCircle, Send, Camera, Globe } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
@@ -30,7 +30,7 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-white/50 text-lg leading-relaxed max-w-sm font-medium italic">
-              "Building a resilient future through the relentless pursuit of medical excellence and educational empowerment."
+              &quot;Building a resilient future through the relentless pursuit of medical excellence and educational empowerment.&quot;
             </p>
             <div className="flex items-center gap-6">
               {[Facebook, Twitter, Instagram, Linkedin].map((Icon, idx) => (

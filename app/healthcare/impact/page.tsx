@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { PageHero } from "@/components/sections/page-hero";
 import { Badge } from "@/components/ui/badge";
-import { Activity, Users, Heart, Pill, Calendar, Map, TrendingUp, BarChart3, ArrowUpRight } from "lucide-react";
+import { Users, Heart, Calendar, Map, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function HealthcareImpactPage() {

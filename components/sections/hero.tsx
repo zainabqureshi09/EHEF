@@ -2,131 +2,140 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Play, Heart, Users, Activity, GraduationCap } from "lucide-react"
+import { ArrowRight, Heart, Sparkles, Activity } from "lucide-react"
+import Link from "next/link"
 
-const floatingItems = [
-  { icon: Heart, label: "Compassion", color: "text-red-500", pos: "top-20 left-10" },
-  { icon: Users, label: "Community", color: "text-blue-500", pos: "bottom-40 left-20" },
-  { icon: Activity, label: "Health", color: "text-ehef-green", pos: "top-40 right-10" },
-  { icon: GraduationCap, label: "Education", color: "text-purple-500", pos: "bottom-20 right-20" },
+const stats = [
+  { label: "Clinical Consultations", value: "150k+", icon: Activity, color: "text-ehef-green" },
+  { label: "Mental Health Reach", value: "85k+", icon: Heart, color: "text-ehef-blue" },
+  { label: "Educational Impact", value: "50k+", icon: Sparkles, color: "text-ehef-navy" },
 ]
 
 export function Hero() {
   return (
-    <section className="relative min-h-[95vh] flex items-center pt-24 overflow-hidden bg-ehef-navy">
-      {/* Dynamic Background Elements */}
-      <div className="absolute inset-0 z-0">
-        <div 
-          className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-40 scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ehef-navy/80 via-ehef-navy/60 to-ehef-navy" />
-        
-        {/* Animated Orbs */}
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 -left-20 w-96 h-96 bg-ehef-green/30 rounded-full blur-[120px]" 
-        />
-        <motion.div 
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.4, 0.2] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-ehef-blue/20 rounded-full blur-[150px]" 
-        />
+    <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden bg-white noise-overlay">
+      {/* Background Gradients */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-ehef-green/5 rounded-full blur-[120px]" />
+        <div className="absolute top-[20%] -right-[5%] w-[30%] h-[30%] bg-ehef-blue/5 rounded-full blur-[100px]" />
       </div>
 
-      {/* Floating Indicators (Premium Touch) */}
-      <div className="absolute inset-0 z-10 pointer-events-none hidden lg:block">
-        {floatingItems.map((item, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ 
-              opacity: 1, 
-              y: [0, -20, 0],
-              rotate: [0, 5, -5, 0]
-            }}
-            transition={{ 
-              opacity: { delay: 1 + idx * 0.2, duration: 1 },
-              y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: idx * 0.5 },
-              rotate: { duration: 6, repeat: Infinity, ease: "easeInOut" }
-            }}
-            className={`absolute ${item.pos} glass-dark px-6 py-4 rounded-2xl flex items-center gap-4 shadow-2xl`}
-          >
-            <div className={`w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center ${item.color}`}>
-              <item.icon size={20} />
-            </div>
-            <span className="text-white font-bold text-sm tracking-wide uppercase">{item.label}</span>
-          </motion.div>
-        ))}
-      </div>
+      <div className="container-custom relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          {/* Content Column */}
+          <div className="lg:col-span-7 space-y-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-3 bg-ehef-navy/5 px-4 py-2 rounded-full border border-ehef-navy/10"
+            >
+              <img src="/logo.png" className="w-5 h-5 object-contain" alt="EHEF" />
+              <span className="text-[11px] font-black uppercase tracking-[0.2em] text-ehef-navy">Structured For Global Impact</span>
+            </motion.div>
 
-      <div className="container-custom relative z-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="inline-flex items-center gap-2 bg-ehef-green/20 text-ehef-green px-6 py-3 rounded-full text-xs font-black uppercase tracking-[0.2em] mb-10 backdrop-blur-xl border border-ehef-green/30 shadow-lg shadow-ehef-green/10">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ehef-green opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-ehef-green"></span>
-              </span>
-              Leading Social Change
-            </span>
-          </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-6xl md:text-8xl font-heading font-black text-ehef-navy leading-[0.9] tracking-tighter"
+            >
+              Precision <br/>
+              <span className="gradient-text">Humanitarian</span> <br/>
+              Wellness.
+            </motion.h1>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-6xl md:text-8xl font-heading font-black text-white leading-[0.95] tracking-tighter mb-10"
-          >
-            Empowering the <span className="text-gradient-green">Underserved</span>, Transforming the Future.
-          </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-xl md:text-2xl text-ehef-text/70 leading-relaxed max-w-2xl font-medium text-balance"
+            >
+              Pioneering a data-driven approach to healthcare and psychological well-being, empowering underserved communities through clinical excellence.
+            </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl md:text-2xl text-white/70 leading-relaxed mb-14 max-w-3xl mx-auto font-medium"
-          >
-            EHEF is a premium foundation dedicated to providing world-class healthcare and quality education to communities across Pakistan.
-          </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center gap-6"
+            >
+              <Link href="/donate" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto bg-ehef-green hover:bg-ehef-navy text-white rounded-full px-10 py-8 text-lg font-bold shadow-2xl shadow-ehef-green/20 transition-all">
+                  Support Our Mission
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+              <Link href="/volunteer" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" className="w-full sm:w-auto border-2 border-ehef-navy/5 bg-white text-ehef-navy hover:bg-ehef-navy hover:text-white rounded-full px-10 py-8 text-lg font-bold transition-all">
+                  Join Our Team
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-8"
-          >
-            <Button size="lg" className="bg-ehef-green hover:bg-ehef-green-light text-white rounded-full px-12 py-8 text-xl font-bold shadow-2xl shadow-ehef-green/20 transition-all hover:-translate-y-1 active:scale-95 group">
-              Start Your Impact
-              <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-2 transition-transform" />
-            </Button>
-            
-            <button className="flex items-center gap-6 text-white/80 hover:text-white transition-all group">
-              <div className="w-16 h-16 rounded-full glass flex items-center justify-center group-hover:bg-white group-hover:text-ehef-navy transition-all duration-500 shadow-xl">
-                <Play size={24} className="fill-current ml-1" />
-              </div>
-              <div className="text-left">
-                <p className="text-[10px] font-black uppercase tracking-widest text-ehef-green mb-0.5">Watch Video</p>
-                <p className="font-bold text-lg">Our Mission Story</p>
-              </div>
-            </button>
-          </motion.div>
+          {/* Visual Column */}
+          <div className="lg:col-span-5 relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="relative rounded-[3rem] overflow-hidden aspect-[4/5] shadow-2xl shadow-ehef-navy/10"
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop" 
+                alt="Impact Image" 
+                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ehef-navy/60 via-transparent to-transparent" />
+              
+              {/* Floating Stat Card inside Image */}
+              <motion.div 
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-8 left-8 right-8 glass-nav p-6 rounded-3xl backdrop-blur-xl border border-white/10"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-ehef-blue/20 flex items-center justify-center text-ehef-blue">
+                    <Heart className="w-6 h-6 fill-current" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-ehef-navy/50">Wellness Impact</p>
+                    <p className="text-ehef-navy font-bold text-lg">85k+ Counseling Sessions</p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Orbiting Elements */}
+            <motion.div 
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute -top-10 -right-10 w-32 h-32 border-2 border-dashed border-ehef-navy/10 rounded-full flex items-center justify-center"
+            >
+               <div className="w-4 h-4 bg-ehef-blue rounded-full animate-pulse" />
+            </motion.div>
+          </div>
         </div>
-      </div>
 
-      {/* Luxury Scroll Indicator */}
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-30"
-      >
-        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white">Scroll</span>
-        <div className="w-[1px] h-16 bg-gradient-to-b from-white to-transparent" />
-      </motion.div>
+        {/* Impact Stats Grid (Floating Style) */}
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24"
+        >
+          {stats.map((stat, idx) => (
+            <div key={idx} className="luxury-card group">
+              <div className={`w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500`}>
+                <stat.icon className={`w-7 h-7 ${stat.color}`} />
+              </div>
+              <h3 className="text-4xl font-heading font-black text-ehef-navy mb-1 tracking-tighter">{stat.value}</h3>
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-ehef-text/40">{stat.label}</p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
     </section>
   )
 }

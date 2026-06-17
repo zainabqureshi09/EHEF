@@ -2,9 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, ChevronDown, Heart, Globe, Search, User } from "lucide-react"
+import { Menu, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -14,12 +12,10 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -32,8 +28,8 @@ const navItems = [
     children: [
       { title: "Our Story", href: "/about", description: "The journey of EHEF from inception to impact." },
       { title: "Founder's Message", href: "/founder-message", description: "A vision for a healthier, educated Pakistan." },
-      { title: "Leadership & Governance", href: "/leadership", description: "The team driving our mission forward." },
-      { title: "Mission & Values", href: "/mission-vision", description: "The core principles that guide us." },
+      { title: "Leadership & Governance", href: "/about/leadership", description: "The team driving our mission forward." },
+      { title: "Mission & Values", href: "/about/mission", description: "The core principles that guide us." },
     ],
   },
   {
@@ -42,9 +38,10 @@ const navItems = [
     children: [
       { title: "Overview", href: "/healthcare", description: "Our comprehensive healthcare model." },
       { title: "Medical Camps", href: "/healthcare/medical-camps", description: "Free healthcare at the grassroots level." },
-      { title: "Women & Child Health", href: "/healthcare/women-child", description: "Specialized care for the most vulnerable." },
+      { title: "Outreach Program", href: "/healthcare/outreach", description: "Mobile clinics for remote areas." },
+      { title: "Women's Health", href: "/healthcare/women", description: "Specialized maternal care." },
+      { title: "Child Health", href: "/healthcare/child", description: "Pediatric wellness and nutrition." },
       { title: "Impact Dashboard", href: "/healthcare/impact", description: "Real-time statistics of our medical outreach." },
-      { title: "Success Stories", href: "/healthcare/stories", description: "Lives transformed through medical intervention." },
     ],
   },
   {
@@ -53,26 +50,25 @@ const navItems = [
     children: [
       { title: "Overview", href: "/education", description: "Our philosophy on transformative education." },
       { title: "Scholarships", href: "/education/scholarships", description: "Empowering bright minds with opportunities." },
-      { title: "Digital Literacy", href: "/education/digital-literacy", description: "Preparing the youth for a tech-driven future." },
+      { title: "Digital Literacy", href: "/education/digital", description: "Preparing the youth for a tech-driven future." },
       { title: "Skills Development", href: "/education/skills", description: "Vocational training for sustainable livelihoods." },
       { title: "Education Impact", href: "/education/impact", description: "Measuring our educational footprint." },
     ],
   },
   {
-    title: "Partner",
-    href: "/partnerships",
+    title: "Community",
+    href: "/community",
     children: [
+      { title: "Social Welfare", href: "/community", description: "Supporting the most vulnerable." },
       { title: "Corporate CSR", href: "/csr", description: "Aligning business goals with social impact." },
       { title: "Volunteer Network", href: "/volunteer", description: "Join our global family of change-makers." },
-      { title: "Our Partners", href: "/partners", description: "Organizations we collaborate with." },
-      { title: "Sustainability", href: "/sustainability", description: "Our roadmap for long-term growth." },
+      { title: "Sustainability", href: "/roadmap", description: "Our roadmap for long-term growth." },
     ],
   },
 ]
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = React.useState(false)
-  const pathname = usePathname()
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -94,8 +90,12 @@ export function Navbar() {
       <div className="container-custom flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-12 h-12 bg-gradient-to-br from-ehef-green to-ehef-green-light rounded-2xl flex items-center justify-center shadow-2xl group-hover:rotate-[15deg] transition-all duration-500 group-hover:scale-110">
-            <span className="text-white font-black text-2xl tracking-tighter">E</span>
+          <div className="relative w-12 h-12 transition-all duration-500 group-hover:scale-110">
+            <img 
+              src="/logo.png" 
+              alt="EHEF Logo" 
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="flex flex-col">
             <span className={cn(

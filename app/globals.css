@@ -30,51 +30,23 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  /* Custom Colors for EHEF */
+  /* Specific Theme Request */
   --color-ehef-green: #2BB34A;
-  --color-ehef-green-light: #4ADE80;
   --color-ehef-navy: #23374D;
-  --color-ehef-navy-dark: #101D2B;
   --color-ehef-blue: #1089FF;
+  --color-ehef-white: #FFFFFF;
   --color-ehef-bg: #F7F9FB;
+  --color-ehef-text: #1A1A1A;
 
-  --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.05);
-  --shadow-premium-hover: 0 30px 60px rgba(0, 0, 0, 0.1);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.3);
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
+  --shadow-luxury: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+  --shadow-luxury-hover: 0 30px 60px -12px rgba(35, 55, 77, 0.12);
 }
 
 @layer base {
@@ -90,47 +62,27 @@
     --secondary: #2BB34A;
     --secondary-foreground: #FFFFFF;
     --muted: #F7F9FB;
-    --muted-foreground: #64748b;
+    --muted-foreground: #64748B;
     --accent: #1089FF;
     --accent-foreground: #FFFFFF;
-    --destructive: #ef4444;
-    --destructive-foreground: #f8fafc;
-    --border: #e2e8f0;
-    --input: #e2e8f0;
+    --destructive: #EF4444;
+    --destructive-foreground: #F7F9FB;
+    --border: #E2E8F0;
+    --input: #E2E8F0;
     --ring: #23374D;
-    --chart-1: #23374D;
-    --chart-2: #2BB34A;
-    --chart-3: #1089FF;
-    --chart-4: #f59e0b;
-    --chart-5: #6366f1;
-    --radius: 0.75rem;
+    --radius: 1.5rem;
   }
 
   .dark {
-    --background: #020617;
-    --foreground: #f8fafc;
-    --card: #020617;
-    --card-foreground: #f8fafc;
-    --popover: #020617;
-    --popover-foreground: #f8fafc;
-    --primary: #f8fafc;
-    --primary-foreground: #0f172a;
-    --secondary: #2BB34A;
-    --secondary-foreground: #FFFFFF;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
-    --accent: #1089FF;
-    --accent-foreground: #FFFFFF;
-    --destructive: #7f1d1d;
-    --destructive-foreground: #f8fafc;
-    --border: #1e293b;
-    --input: #1e293b;
-    --ring: #cbd5e1;
-    --chart-1: #3b82f6;
-    --chart-2: #2BB34A;
-    --chart-3: #1089FF;
-    --chart-4: #a855f7;
-    --chart-5: #f43f5e;
+    --background: #0B1220;
+    --foreground: #F8FAFC;
+    --card: #151E2D;
+    --card-foreground: #F8FAFC;
+    --primary: #1089FF;
+    --primary-foreground: #FFFFFF;
+    --muted: #151E2D;
+    --muted-foreground: #94A3B8;
+    --border: #2D3748;
   }
 }
 
@@ -139,24 +91,16 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold;
+    @apply font-heading font-bold tracking-tight;
   }
 }
 
 /* Custom Utilities */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-}
-
-.glass-dark {
-  background: rgba(35, 55, 77, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.glass-nav {
+  @apply bg-white/70 backdrop-blur-xl border-b border-black/5;
 }
 
 .section-padding {
@@ -167,37 +111,40 @@
   @apply max-w-7xl mx-auto px-6 lg:px-12;
 }
 
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-br from-ehef-navy to-ehef-blue font-extrabold;
+.luxury-card {
+  @apply bg-white rounded-[24px] p-10 transition-all duration-500 border border-black/5 shadow-luxury;
 }
 
-.text-gradient-green {
-  @apply bg-clip-text text-transparent bg-gradient-to-br from-ehef-green to-ehef-green-light font-extrabold;
+.luxury-card:hover {
+  @apply -translate-y-2 shadow-luxury-hover border-ehef-green/10;
 }
 
-.card-premium {
-  @apply bg-white rounded-[2.5rem] p-10 transition-all duration-500 border border-transparent;
-  box-shadow: var(--shadow-premium);
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-ehef-navy via-ehef-blue to-ehef-green;
 }
 
-.card-premium:hover {
-  @apply -translate-y-2 border-ehef-green/10;
-  box-shadow: var(--shadow-premium-hover);
+.btn-luxury {
+  @apply relative inline-flex items-center justify-center font-bold px-8 py-4 rounded-full transition-all duration-300 active:scale-95 shadow-lg;
 }
 
-.btn-premium {
-  @apply relative overflow-hidden transition-all duration-300 active:scale-95;
+.btn-primary {
+  @apply bg-ehef-green text-white hover:bg-ehef-navy shadow-ehef-green/20;
 }
 
-.noise-bg {
+.btn-outline {
+  @apply border-2 border-ehef-navy/10 text-ehef-navy hover:bg-ehef-navy/5;
+}
+
+.noise-overlay {
   position: relative;
 }
 
-.noise-bg::before {
+.noise-overlay::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
-  opacity: 0.03;
+  opacity: 0.02;
   pointer-events: none;
+  z-index: 1;
 }
